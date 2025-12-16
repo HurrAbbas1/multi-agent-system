@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  multi-agent-system:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: multi-agent-chat
+    stdin_open: true
+    tty: true
+    volumes:
+      - ../outputs:/app/outputs
+    environment:
+      - PYTHONPATH=/app
+    command: python run.py
